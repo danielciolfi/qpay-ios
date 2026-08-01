@@ -34,8 +34,18 @@ final class CheckoutViewController: UIViewController {
     }
 
     private func showError(_ message: String) {
-        let banner = ErrorBannerView(message: message)
-        banner.present(in: view)
+        let alert = UIAlertController(
+            title: NSLocalizedString("checkout.error.title", comment: ""),
+            message: message,
+            preferredStyle: .alert
+        )
+        alert.addAction(
+            UIAlertAction(
+                title: NSLocalizedString("action.ok", comment: ""),
+                style: .default
+            )
+        )
+        present(alert, animated: true)
     }
 
     private func finishWithSuccess(transactionId: String) {
